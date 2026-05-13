@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subnautica</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght=400;700;900&family=Rajdhani:wght=500;600;700&display=swap');
+
+        :root {
+            --bg-color: #030712;
+            --panel-bg: rgba(10, 20, 40, 0.7);
+            --neon-blue: #00f0ff;
+            --neon-green: #39ff14;
+            --neon-pink: #ff007f;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 20% 20%, rgba(0, 240, 255, 0.15) 0px, transparent 50%),
+                radial-gradient(at 80% 40%, rgba(57, 255, 20, 0.1) 0px, transparent 50%),
+                radial-gradient(at 40% 80%, rgba(255, 0, 127, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 30px var(--neon-blue);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .section {
+            background: var(--panel-bg);
+            border: 2px solid rgba(0, 240, 255, 0.2);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: border-color 0.3s ease;
+        }
+
+        .section:hover {
+            border-color: rgba(0, 240, 255, 0.5);
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--neon-blue);
+            padding-left: 15px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .highlight {
+            color: var(--neon-green);
+            font-weight: bold;
+        }
+
+        .alert-text {
+            color: var(--neon-pink);
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255, 0, 127, 0.5);
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 2px solid rgba(0, 240, 255, 0.3);
+            margin: 20px 0;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* In-content Images */
+        .game-img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 15px;
+        }
+
+        .table-thumb {
+            width: 80px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid var(--neon-blue);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Law Box Accent */
+        .law-box {
+            background: rgba(255, 0, 127, 0.1);
+            border: 1px solid var(--neon-pink);
+            border-left: 8px solid var(--neon-pink);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .law-box h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-pink);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .formula {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            text-align: center;
+            margin: 25px 0;
+            color: #fff;
+            text-shadow: 0 0 15px var(--neon-green);
+            background: rgba(0,0,0,0.4);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px dashed rgba(57, 255, 20, 0.4);
+        }
+
+        .formula span {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            display: block;
+            margin-top: 5px;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        /* Interactive Simulator Styles */
+        .simulator-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(0, 5, 15, 0.6);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+
+        .controls {
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .sim-btn {
+            background: rgba(0, 240, 255, 0.1);
+            border: 2px solid var(--neon-blue);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex: 1;
+        }
+
+        .sim-btn:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-blue);
+            font-weight: bold;
+        }
+
+        .sim-btn.active {
+            background: var(--neon-green);
+            border-color: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-green);
+            font-weight: bold;
+        }
+
+        .ocean-tank {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+            border: 4px solid #334155;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+        }
+
+        .water-surface {
+            width: 100%;
+            height: 75%;
+            background: rgba(0, 140, 255, 0.2);
+            position: absolute;
+            bottom: 0;
+            border-top: 2px solid var(--neon-blue);
+        }
+
+        .submarine {
+            width: 90px;
+            height: 45px;
+            background: #e2e8f0;
+            border: 3px solid #64748b;
+            border-radius: 25px;
+            position: absolute;
+            left: calc(50% - 45px);
+            bottom: 40%;
+            transition: bottom 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            color: #0f172a;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
+            z-index: 10;
+        }
+
+        .submarine::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 35px;
+            width: 8px;
+            height: 12px;
+            background: #64748b;
+            border-radius: 2px;
+        }
+
+        /* Submarine States */
+        .sub-surface { bottom: 70%; background: #38bdf8; border-color: #0284c7; }
+        .sub-neutral { bottom: 40%; background: #fbbf24; border-color: #d97706; }
+        .sub-abyss { bottom: 5%; background: #ef4444; border-color: #b91c1c; color: #fff; }
+
+        .force-vector {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            transition: all 1.5s ease;
+            pointer-events: none;
+            display: none;
+        }
+
+        .vector-up {
+            bottom: 100%;
+            background: var(--neon-green);
+            box-shadow: 0 0 8px var(--neon-green);
+        }
+
+        .vector-up::before {
+            content: '▲ Fvz';
+            position: absolute;
+            top: -20px;
+            left: -15px;
+            color: var(--neon-green);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .vector-down {
+            top: 100%;
+            background: var(--neon-pink);
+            box-shadow: 0 0 8px var(--neon-pink);
+        }
+
+        .vector-down::before {
+            content: '▼ Fg';
+            position: absolute;
+            bottom: -20px;
+            left: -12px;
+            color: var(--neon-pink);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        /* Vector size logic classes */
+        .v-up-large { display: block; height: 50px; }
+        .v-up-medium { display: block; height: 35px; }
+        .v-up-small { display: block; height: 20px; }
+        
+        .v-down-large { display: block; height: 50px; }
+        .v-down-medium { display: block; height: 35px; }
+        .v-down-small { display: block; height: 20px; }
+
+        .status-display {
+            margin-top: 15px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: #fff;
+            min-height: 27px;
+            text-align: center;
+        }
+
+        /* Table Design */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 30px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+            vertical-align: middle;
+        }
+
+        th {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            background-color: rgba(0, 240, 255, 0.05);
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Quiz Box */
+        .quiz-container {
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .quiz-option {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px 20px;
+            border-radius: 6px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-option:hover {
+            background: rgba(0, 240, 255, 0.1);
+            border-color: var(--neon-blue);
+        }
+
+        .quiz-option.correct {
+            background: rgba(57, 255, 20, 0.2);
+            border-color: var(--neon-green);
+        }
+
+        .quiz-option.incorrect {
+            background: rgba(255, 0, 127, 0.2);
+            border-color: var(--neon-pink);
+        }
+
+        .quiz-feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            min-height: 24px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .subtitle { font-size: 1.1rem; }
+            .section { padding: 20px; }
+            th, td { padding: 10px; font-size: 0.9rem; }
+            .table-thumb { display: none; } /* Hide thumbs on mobile for space */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Subnautica</h1>
+            <p class="subtitle">Přežiješ na oceánské planetě 4546B?</p>
+        </header>
+
+        <div class="section">
+            <h2>"Warning: Entering ecological dead zone. Further exploration is not advised."</h2>
+            <img src="https://wallpapers.com/images/hd/ghost-leviathan-the-reaper-lzqc4s05czgltev0.jpg" alt="Ztroskotaná loď v oceánu" class="game-img">
+            <p>Představ si to: Tvoje vesmírná loď <span class="highlight">Aurora</span> šla k zemi. Kolem tebe je jen nekonečný, mimozemský oceán planety 4546B. Mobil ti nepomůže, signál tu není, TikTok nefunguje a baterka by ti stejně hned klekla.</p>
+            <p>Chceš přežít? Musíš sbírat suroviny, stavět podmořské základny, craftit ponorky a hlavně... <span class="alert-text">pochopit, jak funguje voda.</span> Protože na téhle planetě tě fyzika buď zachrání, nebo tě pošle ke dnu jako těžkej šutr.</p>
+            
+            <h3>📺 Sleduj herní prostředí v akci (Gameplay):</h3>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/Rz2SNm8VguE" title="Subnautica Cinematic Gameplay" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🌊 ARCHIMÉDŮV ZÁKON: Tvůj nejdůležitější cheat code</h2>
+            <p>V Subnautice nemůžeš jen tak bezhlavě skočit do hlubiny. Každá ponorka, tvůj věrný Seamoth i masivní oblek PRAWN se řídí pravidlem, které objevil jeden starověký týpek v rouchu (a ne, nebyl to Caseoh, ikdyž by na to přišl se svojí váhou).</p>
+            
+            <div class="law-box">
+                <h3>Archimédův zákon jasně říká:</h3>
+                <p style="font-size: 1.2rem; margin: 0; font-style: italic; color: #fff;">
+                    "Těleso ponořené do kapaliny je nadlehčováno vztlakovou silou, která se rovná váze kapaliny tělesem vytlačené."
+                </p>
+            </div>
+
+            <p>Když skočíš do vody, bojuješ se dvěma protichůdnými silami:</p>
+            <ul>
+                <li><span class="alert-text">Gravitační síla (F<sub>g</sub>):</span> Táhne tě dolů ke dnu (tvoje váha + tvoje těžká výbava).</li>
+                <li><span class="highlight">Vztlaková síla (F<sub>vz</sub>):</span> Voda tě tlačí nahoru (podle toho, jak moc jsi "objemný").</li>
+            </ul>
+
+            <div class="formula">
+                F<sub>vz</sub> = V · ρ · g
+                <span>Kde <strong>V</strong> je objem tělesa, <strong>ρ (rhó)</strong> je hustota vody téhle mimozemské planety a <strong>g</strong> je gravitační zrychlení.</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🛠️ Vyzkoušej to v praxi: Ovládání balastu ponorky</h2>
+            <p>Podívej se, jak se mění síly působící na ponorku Cyclops. Použij tlačítka k napouštění nebo vyfukování balastních nádrží vodou a stlačeným vzduchem.</p>
+            
+            <div class="simulator-container">
+                <div class="controls">
+                    <div class="btn-group">
+                        <button class="sim-btn" id="btn-surface" onclick="setSubState('surface')">Vyfouknout (Na hladinu)</button>
+                        <button class="sim-btn active" id="btn-neutral" onclick="setSubState('neutral')">Vyrovnat (Vznášet se)</button>
+                        <button class="sim-btn" id="btn-abyss" onclick="setSubState('abyss')">Napustit (Ke dnu)</button>
+                    </div>
+                </div>
+
+                <div class="ocean-tank">
+                    <div class="water-surface"></div>
+                    <div class="submarine sub-neutral" id="cyclops">
+                        CYCLOPS
+                        <div class="force-vector vector-up v-up-medium" id="v-up"></div>
+                        <div class="force-vector vector-down v-down-medium" id="v-down"></div>
+                    </div>
+                </div>
+
+                <div class="status-display" id="sim-status">Stav: Ponorka se vyváženě vznáší (F<sub>vz</sub> = F<sub>g</sub>)</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎮 Jak to funguje přímo ve hře?</h2>
+            
+            <p><strong>1. Proč se tvůj únikový modul (Lifepod 5) nepotopí?</strong><br>
+            Hned na začátku hry se probereš v záchranném modulu, který plave na hladině. Jak to? Modul je obrovský (má velký objem), ale uvnitř je plný vzduchu, takže je celkově lehký (má malou hustotu). Voda, kterou vytlačí, váží víc než celý modul. Hustota modulu je menší než hustota vody → <span class="highlight">MODUL PLAVE!</span></p>
+
+            <p><strong>2. Seamoth a Cyclops: Jak funguje stoupání a klesání?</strong><br>
+            Chceš s ponorkou dolů za záhadnými surovinami, nebo naopak rychle utéct před útokem Leviathana k hladině? Ponorky mají tzv. <strong>balastní nádrže</strong>. Když chceš dolů, napustíš je vodou. Ponorka ztěžkne (F<sub>g</sub> je větší než F<sub>vz</sub>) a ty klesáš. Když chceš nahoru, vyfoukneš vodu stlačeným vzduchem, ponorka zlehkne a vyplouváš.</p>
+
+            <p><strong>3. Oblek PRAWN: Proč tenhle mech padá jako šutr?</strong><br>
+            Oblek PRAWN je těžký, celokovový bojový a těžební oblek. Proč nevyplave? Protože jeho gravitační síla je mnohem větší než vztlaková síla vody. Jeho hustota je zkrátka brutálně větší než hustota vody → <span class="alert-text">POTÁPÍ SE</span>. Bez tryskového pohonu (jetpacku) jsi na dně zaseknutý.</p>
+        </div>
+
+        <div class="section">
+            <h2>📊 Tři stavy, které ti zachrání krk</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Technika (Vizualizace)</th>
+                            <th>Co dělají síly?</th>
+                            <th>Výsledek</th>
+                            <th>Hustota tělesa vs. vody</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="highlight">
+                                <img src="https://images.steamusercontent.com/ugc/2406697281771956518/5D33E5B5ADCE9FF4F24DDAEAD79B2BAFA313A009/?imw=512&imh=288&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true" alt="Lifepod" class="table-thumb">
+                                Lifepod (Modul)
+                            </td>
+                            <td>F<sub>vz</sub> &gt; F<sub>g</sub></td>
+                            <td>Těleso stoupá / plave</td>
+                            <td>Menší než voda</td>
+                        </tr>
+                        <tr>
+                            <td style="color: var(--neon-blue);">
+                                <img src="https://images.steamusercontent.com/ugc/964233394534002412/E5B76CA32831BF17F4644F48BE81765A7083589C/" alt="Ponorka" class="table-thumb">
+                                Seamoth / Cyclops
+                            </td>
+                            <td>F<sub>vz</sub> = F<sub>g</sub></td>
+                            <td>Těleso se vznáší</td>
+                            <td>Stejná jako voda</td>
+                        </tr>
+                        <tr>
+                            <td class="alert-text">
+                                <img src="https://d17c72h1ypygg7.cloudfront.net/subnautica/files/2016/08/exo_ad_under_16x9.jpg/exo_ad_under_16x9_5b1d143e87.jpg" alt="PRAWN" class="table-thumb">
+                                PRAWN Suit (Mech)
+                            </td>
+                            <td>F<sub>vz</sub> &lt; F<sub>g</sub></td>
+                            <td>Potápí se ke dnu</td>
+                            <td>Větší než voda</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>KVIZ: Jsi připraven na hlubiny oceánu?</h2>
+            <p>Otestuj se, jestli bys přežil první den na planetě 4546B bez mobilu a nápovědy!</p>
+            
+            <div class="quiz-container">
+                <p><strong>Otázka: Když tvůj Seamoth napadne agresivní Reaper Leviathan a udělá do trupu obří díru, do ponorky začne proudit voda. Co se stane z pohledu fyziky?</strong></p>
+                
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'Chyba! Kdyby stoupala vztlaková síla, ponorka by letěla nahoru jako balonek. Voda uvnitř ale věci mění...')">
+                    A) Zvýší se objem ponorky a stoupne vztlaková síla (F<sub>vz</sub>).
+                </div>
+                <div class="quiz-option" onclick="checkQuiz(this, true, 'Přesně tak! Voda nahradí vzduch, ponorka drasticky zvýší svou průměrnou hustotu, gravitační síla Fg převáží vztlakovou sílu a ty padáš do temnoty!')">
+                    B) Dojde k zaplavení vzduchových kapes, vzroste průměrná hustota a gravitační síla (F<sub>g</sub>) převáží sílu vztlakovou.
+                </div>
+                <div class="quiz-option" onclick="checkQuiz(this, false, 'Kéž by! Ale Archimédův zákon neoblafneš žádným cheatem. Voda uvnitř ponorky tě potáhne dolů.')">
+                    C) Ponorka se automaticky aktivuje a začne se vznášet nezávisle na Archimédově zákonu.
+                </div>
+
+                <div class="quiz-feedback" id="quiz-fb"></div>
+            </div>
+            
+            <p style="margin-top: 30px; text-align: center;" class="highlight">"The Tides are unforgiving."</p>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Mirek Böhm 2ITE EDU | Navrženo pro budoucí Leviathan huntry</p>
+        </footer>
+    </div>
+
+    <script>
+        function setSubState(state) {
+            const sub = document.getElementById('cyclops');
+            const vUp = document.getElementById('v-up');
+            const vDown = document.getElementById('v-down');
+            const status = document.getElementById('sim-status');
+            
+            // Reset active button styling
+            document.getElementById('btn-surface').classList.remove('active');
+            document.getElementById('btn-neutral').classList.remove('active');
+            document.getElementById('btn-abyss').classList.remove('active');
+            
+            // Reset submarine classes
+            sub.className = 'submarine';
+            
+            // Reset vector classes
+            vUp.className = 'force-vector vector-up';
+            vDown.className = 'force-vector vector-down';
+
+            if(state === 'surface') {
+                document.getElementById('btn-surface').classList.add('active');
+                sub.classList.add('sub-surface');
+                vUp.classList.add('v-up-large');
+                vDown.classList.add('v-down-small');
+                status.innerHTML = 'Stav: <span style="color: #39ff14; font-weight:bold;">STOUPÁNÍ / PLAVÁNÍ</span> - Vzduch v nádržích snižuje hustotu. F<sub>vz</sub> &gt; F<sub>g</sub>';
+            } 
+            else if(state === 'neutral') {
+                document.getElementById('btn-neutral').classList.add('active');
+                sub.classList.add('sub-neutral');
+                vUp.classList.add('v-up-medium');
+                vDown.classList.add('v-down-medium');
+                status.innerHTML = 'Stav: <span style="color: #00f0ff; font-weight:bold;">VZNÁŠENÍ SE</span> - Nádrže jsou perfektně vyvážené. F<sub>vz</sub> = F<sub>g</sub>';
+            } 
+            else if(state === 'abyss') {
+                document.getElementById('btn-abyss').classList.add('active');
+                sub.classList.add('sub-abyss');
+                vUp.classList.add('v-up-small');
+                vDown.classList.add('v-down-large');
+                status.innerHTML = 'Stav: <span style="color: #ff007f; font-weight:bold;">KLESÁNÍ KE DNU</span> - Nádrže naplněné vodou zvyšují hmotnost. F<sub>vz</sub> &lt; F<sub>g</sub>';
+            }
+        }
+
+        function checkQuiz(element, isCorrect, feedbackText) {
+            const options = element.parentElement.getElementsByClassName('quiz-option');
+            for(let opt of options) {
+                opt.classList.remove('correct', 'incorrect');
+            }
+            
+            const feedbackDiv = document.getElementById('quiz-fb');
+            
+            if(isCorrect) {
+                element.classList.add('correct');
+                feedbackDiv.innerHTML = feedbackText;
+                feedbackDiv.style.color = 'var(--neon-green)';
+            } else {
+                element.classList.add('incorrect');
+                feedbackDiv.innerHTML = feedbackText;
+                feedbackDiv.style.color = 'var(--neon-pink)';
+            }
+        }
+    </script>
+</body>
+</html>
